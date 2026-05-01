@@ -1,0 +1,137 @@
+<!DOCTYPE html><html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IA Sensibilidade Free Fire - Belmiro Adriano</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+.container {
+    background: #1e293b;
+    padding: 30px;
+    border-radius: 15px;
+    width: 360px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+h1 { text-align: center; margin-bottom: 20px; font-size: 20px; }
+label { font-size: 13px; opacity: 0.8; }
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 12px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    background: #334155;
+    color: white;
+}
+button {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(90deg, #22c55e, #16a34a);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+button:hover { opacity: 0.9; }
+.result {
+    margin-top: 20px;
+    padding: 15px;
+    background: #020617;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 14px;
+    border: 1px solid #22c55e;
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>IA Sensibilidade FF</h1><label>Modelo do Telemóvel</label>
+<input type="text" id="modelo" placeholder="Ex: Samsung, iPhone, Xiaomi">
+
+<label>DPI atual</label>
+<input type="number" id="dpi" placeholder="Digite sua DPI">
+
+<label>Sensibilidade Geral</label>
+<input type="number" id="sens" placeholder="0 - 200">
+
+<label>Tipo de Mira</label>
+<select id="tipo">
+    <option value="peito">Mira grudando no peito</option>
+    <option value="capa">Mira perfeita (capa)</option>
+    <option value="cabeca">Mira passando da cabeça</option>
+</select>
+
+<button onclick="calibrar()">CALIBRAR SENSIBILIDADE</button>
+
+<div class="result" id="resultado">
+    Resultado aparecerá aqui...
+</div>
+
+</div><script>
+function calibrar() {
+    let modelo = document.getElementById('modelo').value.toLowerCase();
+    let dpi = parseInt(document.getElementById('dpi').value);
+    let sens = parseInt(document.getElementById('sens').value);
+    let tipo = document.getElementById('tipo').value;
+
+    if (isNaN(sens)) {
+        document.getElementById('resultado').innerHTML = "Preencha a sensibilidade corretamente!";
+        return;
+    }
+
+    let novaSens = sens;
+    let novaDpi = dpi || 0;
+    let mensagem = "";
+    let recomendacaoIA = "";
+
+    // Lógica principal
+    if (tipo === "peito") {
+        novaSens += 5;
+        novaDpi += 50;
+        mensagem = "Aumentar sensibilidade para subir a mira.";
+    } else if (tipo === "cabeca") {
+        novaSens -= 3;
+        novaDpi -= 20;
+        mensagem = "Diminuir sensibilidade para melhor controlo.";
+    } else {
+        mensagem = "Configuração equilibrada para capa.";
+    }
+
+    // Inteligência Preditiva
+    if (modelo.includes("samsung")) {
+        recomendacaoIA = "📱 Samsung detectado: Use DPI acima de 600 para melhor resposta.";
+        if (novaDpi < 600) novaDpi = 600;
+    }
+    else if (modelo.includes("iphone")) {
+        recomendacaoIA = "🍎 iPhone detectado: Foque apenas na sensibilidade do jogo (DPI não se aplica).";
+        novaDpi = "N/A";
+    }
+    else if (modelo.includes("xiaomi")) {
+        recomendacaoIA = "⚡ Xiaomi detectado: Ative o Game Turbo para melhor desempenho.";
+    }
+    else {
+        recomendacaoIA = "🤖 Dispositivo genérico: Ajuste fino manual recomendado.";
+    }
+
+    document.getElementById('resultado').innerHTML = `
+        <strong>Nova Sensibilidade:</strong> ${novaSens}<br>
+        <strong>Nova DPI:</strong> ${novaDpi}<br><br>
+        ${mensagem}<br><br>
+        <strong>IA:</strong> ${recomendacaoIA}
+    `;
+}
+</script></body>
+</html>
